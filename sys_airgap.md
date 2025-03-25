@@ -12,7 +12,6 @@ The five APT/DNF repositories used by `one-deploy` are:
 - [Free Range Routing (DEB)](https://deb.frrouting.org/) / [Free Range Routing (RPM)](https://rpm.frrouting.org/)
 - [Grafana (DEB)](https://apt.grafana.com/) / [Grafana (RPM)](https://rpm.grafana.com/)
 - [OpenNebula (CE)](https://downloads.opennebula.io/repo/) / [OpenNebula (EE)](https://enterprise.opennebula.io/repo/)
-- [Passenger (DEB)](https://oss-binaries.phusionpassenger.com/apt/passenger/) / [Passenger (RPM)](https://oss-binaries.phusionpassenger.com/yum/passenger/el/)
 
 An example inventory configuration for the base OpenNebula repository would look like this:
 
@@ -29,6 +28,20 @@ all:
 
 > [!IMPORTANT]
 > The `*_force_trusted: true` parameter completely disables GPG key management and SSL verification for specific repos.
+
+Also in RedHat-like OS distros it is possible to customize what built-in DNF repos should be enabled, for example:
+
+```yaml
+---
+all:
+  vars:
+    opennebula_repo_pre_enable:
+      RedHat:
+        config_manager:
+          '9': [epel]
+        subscription_manager:
+          '9': [codeready-builder-for-rhel-9-x86_64-rpms, rhel-9-for-x86_64-highavailability-rpms]
+```
 
 A complete list of parameters can be found in the [README](https://github.com/OpenNebula/one-deploy/blob/master/roles/repository/README.md) and in the [defaults](https://github.com/OpenNebula/one-deploy/blob/master/roles/repository/defaults/main.yml) of the repository for the role.
 
